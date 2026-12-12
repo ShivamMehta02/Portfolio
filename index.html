@@ -8,7 +8,7 @@
 <meta name="description" content="Shivam Mehta: AI Engineer building production LLM, RAG and agent systems. Experience, projects, stack and contact.">
 <meta property="og:title" content="Shivam Mehta · AI Engineer">
 <meta property="og:description" content="Production LLM, RAG and agent systems. Sub-300ms retrieval over 10k+ docs.">
-<link rel="canonical" href="https://portfolio-51ar356.vercel.app/">
+<link rel="canonical" href="https://shivammehta.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%231c1c1e%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2226%22 fill=%22%23ececee%22 text-anchor=%22middle%22%3ESM%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shivam Mehta","jobTitle":"AI Engineer","worksFor":{"@type":"Organization","name":"ITgeeks"},"alumniOf":"Madhav Institute of Technology & Science, Gwalior","address":{"@type":"PostalAddress","addressLocality":"Indore","addressCountry":"IN"},"email":"mailto:shivam02032003mehta@gmail.com","sameAs":["https://www.linkedin.com/in/shivam-mehta-803739303/","https://github.com/ShivamMehta02"],"knowsAbout":["RAG","LLM agents","LangGraph","FastAPI","MLflow","Apache Kafka"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,6 +177,23 @@ footer{padding:0 0 28px}
 .clock small{display:block;font-size:11px;color:var(--mute);text-align:right;font-weight:500}
 @media(max-width:640px){.clock{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* page routes: Work / Projects open as their own pages */
+.pagebar,.pagenext{display:none}
+body[data-page] .hero,body[data-page] section[aria-label="Key results"],body[data-page] section.band:not(.contact){display:none}
+body[data-page="work"] #work,body[data-page="projects"] #projects{display:block;animation:pgin .55s cubic-bezier(.2,.7,.2,1) both}
+body[data-page] .pagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:clamp(28px,4vw,48px)}
+body[data-page] .pagenext{display:flex;justify-content:flex-end;padding-bottom:8px}
+body[data-page] #work .sh h2,body[data-page] #projects .sh h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.03em;line-height:1.05}
+.crumb{color:var(--mute);font-size:13px}.crumb b{color:var(--ink);font-weight:500}
+.links a[aria-current="page"]{color:var(--ink);background:var(--inset)}
+@keyframes pgin{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.wipe{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;background:var(--bg);transform:translateY(100%)}
+.wipe::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--acc);box-shadow:0 0 24px var(--acc)}
+.wipe span{font:600 clamp(28px,6vw,64px)/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);opacity:0}
+.wipe.in{transition:transform .42s cubic-bezier(.7,0,.3,1);transform:none}
+.wipe.in span{transition:opacity .25s .15s;opacity:1}
+.wipe.out{transition:transform .5s cubic-bezier(.7,0,.3,1);transform:translateY(-100%)}
 </style>
 </head>
 <body>
@@ -194,6 +211,7 @@ footer{padding:0 0 28px}
   <a class="btn light" href="Shivam_Mehta_Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </nav>
 
+<div class="wrap pagebar"><a class="btn" href="#top">← Home</a><span class="mono crumb">shivammehta / <b id="crumb">work</b></span></div>
 <header class="wrap hero" id="top">
   <div>
     <span class="chip"><span class="dot"></span>Open to AI Engineer roles · 30-day notice</span>
@@ -266,6 +284,7 @@ footer{padding:0 0 28px}
   <div class="skills" id="skills"></div>
 </section>
 
+<div class="wrap pagenext"><a class="btn light" id="nextpg" href="#projects">Next: Projects →</a></div>
 <section class="wrap band contact" id="contact">
   <div class="card"><div class="panel">
     <div>
@@ -290,6 +309,7 @@ footer{padding:0 0 28px}
   <div class="foot"><span>© 2026 Shivam Mehta</span><span>Style inspired by Void UI</span></div>
 </footer>
 
+<div class="wipe" aria-hidden="true"><span id="wipet"></span></div>
 <div class="clock" aria-hidden="true"><span id="clk">00:00:00</span><small>Indore, IST</small></div>
 
 <script>
@@ -339,7 +359,7 @@ const projects=[
 ];
 const demos=[
  ["Pipeline Studio","A working RAG pipeline in your browser: sparse BM25 + dense MiniLM embeddings in an HNSW index, RRF fusion, a cross-encoder or Cohere re-ranker, a grounding guard, and a built-in evaluation on a golden + synthetic question set.",["BM25 + HNSW","RRF","Re-rank","Guard","Eval"],"https://shivammehta02.github.io/pipeline-studio/"],
- ["RAG System Explorer","Pick any component of a RAG system to open its internal workflow, the problems it hits, the fixes, and its failure cases.",["Component","Workflow","Problems","Fixes"],"https://portfolio-51ar356.vercel.app/rag-explorer.html"]
+ ["RAG System Explorer","Pick any component of a RAG system to open its internal workflow, the problems it hits, the fixes, and its failure cases.",["Component","Workflow","Problems","Fixes"],"https://shivammehta.vercel.app/rag-explorer.html"]
 ];
 const notes=[
  ['overfetch, then re-rank','Retrieve wide, cut narrow','Pull a broad candidate set with hybrid search, then re-rank down to the few chunks the LLM sees. A small latency cost buys context that is actually relevant.'],
@@ -407,6 +427,42 @@ const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
 const draw=()=>{cx.fillStyle='#0f0f10';cx.fillRect(0,0,W,H);cx.font='12px "JetBrains Mono",monospace';const cw=8,ch=14;
  for(let y=0;y<H/ch;y++)for(let x=0;x<W/cw;x++){const v=(Math.sin(x*.09+t)+Math.sin(y*.35-t*.7)+Math.sin((x+y)*.05+t*.5))/3;const k=Math.max(0,Math.min(9,((v+1)/2*10*(x/(W/cw))**.6)|0));if(!k)continue;const h=250-(x/(W/cw))*110;cx.fillStyle=`hsl(${h} 70% ${45+k*3}%)`;cx.fillText(ramp[k],x*cw,y*ch+11)}};
 if(!reduce){let last=0;const loop=ts=>{if(ts-last>80){t+=.06;draw();last=ts}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+<script>
+{
+const PAGES={work:'Work',projects:'Projects'};
+const wipe=document.querySelector('.wipe'),wt=document.getElementById('wipet');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false;const T0=document.title;
+function apply(p,anchor){
+  if(p){document.body.dataset.page=p;document.getElementById('crumb').textContent=p;
+    const n=p==='work'?'projects':'work',a=document.getElementById('nextpg');a.href='#'+n;a.textContent='Next: '+PAGES[n]+' →';
+    document.title=PAGES[p]+' · Shivam Mehta';scrollTo(0,0);}
+  else{delete document.body.dataset.page;document.title=T0;
+    const t=anchor&&anchor!=='top'&&document.getElementById(anchor);t?t.scrollIntoView():scrollTo(0,0);}
+  document.querySelectorAll('.links a[href^="#"]').forEach(a=>{if(p&&a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+async function go(hash,push){
+  const id=hash.replace('#',''),p=PAGES[id]?id:null,cur=document.body.dataset.page||null;
+  if(push)history.pushState(null,'',hash||location.pathname);
+  if(p===cur&&!p){const t=id&&id!=='top'&&document.getElementById(id);t?t.scrollIntoView({behavior:'smooth'}):scrollTo({top:0,behavior:'smooth'});return}
+  if(p===cur){scrollTo({top:0,behavior:'smooth'});return}
+  if(still||busy){apply(p,id);return}
+  busy=true;wt.textContent=p?PAGES[p]:'Shivam Mehta';
+  wipe.className='wipe';void wipe.offsetWidth;wipe.className='wipe in';await sleep(520);
+  apply(p,id);await sleep(80);
+  wipe.className='wipe in out';await sleep(520);wipe.className='wipe';busy=false;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;
+  const h=a.getAttribute('href');const id=h.slice(1);
+  if(!(id in PAGES)&&!document.body.dataset.page)return; /* normal scroll on home */
+  e.preventDefault();go(h,true);
+});
+addEventListener('popstate',()=>go(location.hash,false));
+const first=location.hash.slice(1);if(PAGES[first])apply(first);
 }
 </script>
 </body>
