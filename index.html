@@ -132,7 +132,7 @@ nav .btn{min-height:36px;padding:0 14px}
 @media(max-width:640px){.proj,.proj.w{grid-column:span 6}}
 
 /* notes */
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .note .panel{padding:22px;height:100%}
 .note h3{font-size:18px;margin:6px 0 10px}
 .note p{margin:0;color:#bdbdc3;font-size:15px}
@@ -328,20 +328,22 @@ const projects=[
   'https://github.com/ShivamMehta02/histogpt-feasibility-study','',0]
 ];
 const demos=[
- ["Pipeline Studio","A working RAG pipeline in your browser. Ask a question and watch it run through BM25 and vector search, rank fusion, re-ranking and a grounding guard to a cited answer; tune every stage live.",["BM25 + vector","RRF","Re-rank","Guard","Answer"],"https://shivammehta02.github.io/pipeline-studio/"],
+ ["Pipeline Studio","A working RAG pipeline in your browser: sparse BM25 + dense MiniLM embeddings in an HNSW index, RRF fusion, a cross-encoder or Cohere re-ranker, a grounding guard, and a built-in evaluation on a golden + synthetic question set.",["BM25 + HNSW","RRF","Re-rank","Guard","Eval"],"https://shivammehta02.github.io/pipeline-studio/"],
  ["RAG System Explorer","Pick any component of a RAG system to open its internal workflow, the problems it hits, the fixes, and its failure cases.",["Component","Workflow","Problems","Fixes"],"https://portfolio-51ar356.vercel.app/rag-explorer.html"]
 ];
 const notes=[
  ['overfetch, then re-rank','Retrieve wide, cut narrow','Pull a broad candidate set with hybrid search, then re-rank down to the few chunks the LLM sees. A small latency cost buys context that is actually relevant.'],
  ['overlap the chunks','Keep sentences whole','Recursive splitting with overlap respects paragraph and sentence edges. The index grows a little; answers stop losing the clause that mattered.'],
+ ['sparse + dense, then re-rank','Hybrid retrieval','BM25 catches exact names, dense embeddings in a Qdrant HNSW index catch meaning; reciprocal rank fusion merges them and a Cohere or cross-encoder re-ranker picks the final context.'],
+ ['measure before shipping','Golden set + synthetic data','A hand-written golden set, including questions that must be refused, merged with synthetic questions only after duplicate, ambiguity and grounding checks. Every change is scored on Hit@1, Recall@k, MRR and nDCG.'],
  ['never block the API','Slow work goes to a queue','Parsing and embedding run in background workers. The API answers instantly with a job id and the UI shows progress.']
 ];
 const skills=[
  ['GenAI & LLM',['RAG','LangChain','LangGraph','AI agents','GPT-4o','Azure OpenAI','Prompt engineering']],
- ['Retrieval',['Qdrant','FAISS','Azure AI Search','Semantic search','Re-ranking']],
+ ['Retrieval',['Qdrant (HNSW)','BM25','Hybrid search · RRF','Cohere Rerank','Cross-encoders','FAISS','Azure AI Search']],
  ['Backend',['Python','FastAPI','REST APIs','SQL','Redis','Celery']],
  ['MLOps & data',['MLflow','Docker','CI/CD','Apache Kafka','GCP','BigQuery','Drift detection']],
- ['Evaluation & testing',['Golden-dataset eval','LangSmith','Playwright','Selenium','API testing','Benchmarking']],
+ ['Evaluation & testing',['Golden-dataset eval','Synthetic eval data','Hit@k · MRR · nDCG','LangSmith','Playwright','Selenium','API testing','Benchmarking']],
  ['ML & vision',['PyTorch','Scikit-learn','OpenCV','XGBoost','Forecasting']]
 ];
 
