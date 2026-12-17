@@ -23,7 +23,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
 .band{padding-block:clamp(30px,3.6vw,50px)}
-body{zoom:.92}
+body{zoom:.55;font-size:14px}
 .hand{font-family:Caveat,cursive;color:#b9b9c0;font-size:21px;line-height:1}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 
@@ -148,7 +148,9 @@ nav .btn{min-height:36px;padding:0 14px}
 .note .panel{padding:20px;height:100%}
 .note h3{font-size:18px;margin:6px 0 10px}
 .note p{margin:0;color:#bdbdc3;font-size:15px}
-.note .hand{font-size:22px;color:var(--acc)}
+.note .hand{font-size:13px;color:var(--acc);letter-spacing:.03em;text-transform:uppercase;font-weight:600}
+.note .illo{width:100%;height:90px;margin-bottom:14px;border-radius:10px;overflow:hidden;background:#13131a}
+.note .illo svg{width:100%;height:100%}
 @media(max-width:860px){.notes{grid-template-columns:1fr}.note,.note:nth-child(-n+2){grid-column:auto}}
 
 /* stack */
@@ -446,7 +448,75 @@ $('#nums').innerHTML=nums.map((n,i)=>`<div class="card num"><div class="panel"><
 $('#log').innerHTML=jobs.map(j=>`<div><span><b>${j[0]}</b> ${j[3]?'<span class="tag live">Now</span>':''}</span><small>${j[1]}</small><span>${j[2]}</span></div>`).join('');
 $('#grid').innerHTML=projects.map(p=>`<article class="card proj${p[6]?' w':''}"><div class="panel"><div class="pipe">${p[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==p[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${p[0]}</h3><p>${p[1]}</p><div class="stack">${p[3].map(s=>`<span>${s}</span>`).join('')}</div></div><div class="cap">${p[6]?'Featured':'Project'}${p[7]?`<span class="pill">${p[7]}</span>`:''}<div>${p[5]?`<a href="${p[5]}" target="_blank" rel="noopener">Live ↗</a>`:''}<a href="${p[4]}" target="_blank" rel="noopener">Code ↗</a></div></div></article>`).join('');
 $('#demo').innerHTML=demos.map(d=>`<article class="card proj"><div class="panel"><div class="pipe">${d[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==d[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="cap">Interactive<div><a href="${d[3]}" target="_blank" rel="noopener">Open demo ↗</a></div></div></article>`).join('');
-$('#notes').innerHTML=notes.map(n=>`<div class="card note"><div class="panel"><span class="hand">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p></div></div>`).join('');
+const NOTE_SVG=[
+`<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg"><style>@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}.dot{animation:pulse 1.8s ease-in-out infinite}</style>
+<rect width="320" height="90" fill="#0e0e14"/>
+<rect x="20" y="28" width="80" height="34" rx="8" fill="#1e1e2a" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="60" y="50" text-anchor="middle" fill="#8b7cf6" font-size="11" font-weight="700">REQUEST</text>
+<rect x="140" y="28" width="50" height="34" rx="8" fill="#14231a" stroke="#2c5a3c" stroke-width="1.5"/>
+<text x="165" y="45" text-anchor="middle" fill="#4ade80" font-size="9">JOB</text><text x="165" y="56" text-anchor="middle" fill="#4ade80" font-size="9">#4821</text>
+<rect x="230" y="14" width="66" height="20" rx="5" fill="#1a1a24" stroke="#2a2a3a"/>
+<rect x="230" y="40" width="66" height="20" rx="5" fill="#1a1a24" stroke="#2a2a3a"/>
+<rect x="230" y="66" width="66" height="20" rx="5" fill="#1a1a24" stroke="#2a2a3a"/>
+<text x="263" y="28" text-anchor="middle" fill="#9b9ba3" font-size="9">worker 1</text>
+<text x="263" y="54" text-anchor="middle" fill="#9b9ba3" font-size="9">worker 2</text>
+<text x="263" y="80" text-anchor="middle" fill="#9b9ba3" font-size="9">worker 3</text>
+<line x1="100" y1="45" x2="140" y2="45" stroke="#8b7cf6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="190" y1="45" x2="230" y2="24" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="190" y1="45" x2="230" y2="50" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="190" y1="45" x2="230" y2="76" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="165" cy="45" r="4" fill="#4ade80" class="dot"/></svg>`,
+
+`<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg"><style>@keyframes count{0%{opacity:0;transform:translateY(6px)}30%,70%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-6px)}}.num{animation:count 2s ease-in-out infinite}</style>
+<rect width="320" height="90" fill="#0e0e14"/>
+<rect x="16" y="16" width="68" height="58" rx="8" fill="#1a1a24" stroke="#2a2a3a"/>
+<text x="50" y="36" text-anchor="middle" fill="#9b9ba3" font-size="9">small</text>
+<text x="50" y="58" text-anchor="middle" fill="#8b7cf6" font-size="20" font-weight="700">3B</text>
+<text x="50" y="68" text-anchor="middle" fill="#4ade80" font-size="8">✓ passes</text>
+<rect x="100" y="16" width="68" height="58" rx="8" fill="#1a1a24" stroke="#2a2a3a"/>
+<text x="134" y="36" text-anchor="middle" fill="#9b9ba3" font-size="9">cache hit</text>
+<text x="134" y="58" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">$0.000</text>
+<text x="134" y="68" text-anchor="middle" fill="#fbbf24" font-size="8">saved</text>
+<rect x="184" y="16" width="120" height="58" rx="8" fill="#14231a" stroke="#2c5a3c"/>
+<text x="244" y="34" text-anchor="middle" fill="#9b9ba3" font-size="9">model cost / req</text>
+<text x="244" y="56" text-anchor="middle" fill="#4ade80" font-size="18" font-weight="700" class="num">¢0.03</text>
+<text x="244" y="68" text-anchor="middle" fill="#4ade80" font-size="9">self-hosted fallback ready</text></svg>`,
+
+`<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg"><style>@keyframes fill{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}.bar{animation:fill 1.4s ease forwards}</style>
+<rect width="320" height="90" fill="#0e0e14"/>
+<text x="20" y="30" fill="#9b9ba3" font-size="10">question set · 24 prompts</text>
+<rect x="20" y="38" width="280" height="10" rx="5" fill="#1e1e2a"/>
+<rect x="20" y="38" width="224" height="10" rx="5" fill="#8b7cf6"/>
+<text x="250" y="47" fill="#8b7cf6" font-size="9" font-weight="700">80%</text>
+<text x="20" y="66" fill="#9b9ba3" font-size="10">after change</text>
+<rect x="20" y="74" width="280" height="10" rx="5" fill="#1e1e2a"/>
+<rect x="20" y="74" width="168" height="10" rx="5" fill="#f87171"/>
+<text x="193" y="83" fill="#f87171" font-size="9" font-weight="700">60% ↓ caught</text></svg>`,
+
+`<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg"><style>@keyframes rank{0%,100%{opacity:.4}50%{opacity:1}}.r{animation:rank 2.4s ease-in-out infinite}</style>
+<rect width="320" height="90" fill="#0e0e14"/>
+<rect x="16" y="12" width="90" height="66" rx="8" fill="#1a1a24" stroke="#2a2a3a"/>
+<text x="61" y="30" text-anchor="middle" fill="#9b9ba3" font-size="9">retrieved · 50</text>
+<rect x="26" y="36" width="70" height="8" rx="3" fill="#2a2a3a"/><rect x="26" y="48" width="70" height="8" rx="3" fill="#2a2a3a"/><rect x="26" y="60" width="70" height="8" rx="3" fill="#2a2a3a"/><rect x="26" y="72" width="50" height="8" rx="3" fill="#2a2a3a"/>
+<text x="166" y="45" text-anchor="middle" fill="#8b7cf6" font-size="20">→</text>
+<rect x="216" y="12" width="88" height="66" rx="8" fill="#14231a" stroke="#2c5a3c"/>
+<text x="260" y="30" text-anchor="middle" fill="#4ade80" font-size="9">re-ranked · 5</text>
+<rect x="226" y="36" width="68" height="8" rx="3" fill="#4ade80" opacity=".9" class="r"/>
+<rect x="226" y="48" width="68" height="8" rx="3" fill="#4ade80" opacity=".6" class="r" style="animation-delay:.3s"/>
+<rect x="226" y="60" width="68" height="8" rx="3" fill="#4ade80" opacity=".4" class="r" style="animation-delay:.6s"/>
+<rect x="226" y="72" width="40" height="8" rx="3" fill="#4ade80" opacity=".25" class="r" style="animation-delay:.9s"/></svg>`,
+
+`<svg viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg"><style>@keyframes ship{0%{transform:translateX(0)}100%{transform:translateX(220px)}}.rocket{animation:ship 3s ease-in-out infinite;animation-fill-mode:forwards}</style>
+<rect width="320" height="90" fill="#0e0e14"/>
+<line x1="20" y1="55" x2="300" y2="55" stroke="#2a2a3a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="20" y="30" fill="#8b7cf6" font-size="10" font-weight="600">week 1</text><rect x="20" y="35" width="2" height="20" fill="#8b7cf6"/>
+<text x="90" y="30" fill="#9b9ba3" font-size="10">week 2</text><rect x="90" y="35" width="2" height="20" fill="#3a3a50"/>
+<text x="160" y="30" fill="#9b9ba3" font-size="10">week 4</text><rect x="160" y="35" width="2" height="20" fill="#3a3a50"/>
+<text x="220" y="30" fill="#4ade80" font-size="10" font-weight="600">week 8</text><rect x="220" y="35" width="2" height="20" fill="#4ade80"/>
+<text x="224" y="78" fill="#4ade80" font-size="9">merchants live ✓</text>
+<g class="rocket" transform="translate(10,42)"><text font-size="18">🚀</text></g></svg>`
+];
+$('#notes').innerHTML=notes.map((n,i)=>`<div class="card note"><div class="panel"><div class="illo">${NOTE_SVG[i]}</div><span class="hand">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p></div></div>`).join('');
 const ICON={'RAG':'spark','LangChain':'langchain','LangGraph':'langgraph','AI agents':'spark','GPT-4o':'spark','Azure OpenAI':'spark','Prompt engineering':'spark',
  'Qdrant (HNSW)':'qdrant','BM25':'search','Hybrid search · RRF':'search','Cohere Rerank':'search','Cross-encoders':'huggingface','FAISS':'meta','Azure AI Search':'search',
  'Python':'python','FastAPI':'fastapi','REST APIs':'plug','SQL':'postgresql','Redis':'redis','Celery':'celery',
