@@ -137,6 +137,7 @@ nav .btn{min-height:36px;padding:0 14px}
 .proj .cap a{font-size:13px;color:var(--mute);text-decoration:none;margin-left:12px}
 .proj .cap a:hover{color:var(--ink)}
 @media(max-width:1000px){.proj,.proj.w{grid-column:span 3}}
+@media(max-width:1000px){#demo .proj{grid-column:span 6}}
 @media(max-width:640px){.proj,.proj.w{grid-column:span 6}}
 
 /* notes */
@@ -382,7 +383,7 @@ const skills=[
 $('#nums').innerHTML=nums.map((n,i)=>`<div class="card num"><div class="panel"><b>${n[1]}<small>${n[2]}</small></b><p>${n[3]}</p></div><div class="cap">${n[0]}<span>0${i+1} / 0${nums.length}</span></div></div>`).join('');
 $('#log').innerHTML=jobs.map(j=>`<article class="card job"><div class="panel"><div class="when"><b>${j[0]}</b>${j[2]}<br>${j[3]?'<span class="tag live">Current</span>':'<span class="tag">Shipped</span>'}</div><div><h3>${j[1]}</h3><ul>${j[4].map(b=>`<li>${b}</li>`).join('')}</ul></div></div></article>`).join('');
 $('#grid').innerHTML=projects.map(p=>`<article class="card proj${p[6]?' w':''}"><div class="panel"><div class="pipe">${p[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==p[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${p[0]}</h3><p>${p[1]}</p><div class="stack">${p[3].map(s=>`<span>${s}</span>`).join('')}</div></div><div class="cap">${p[6]?'Featured':'Project'}<div>${p[5]?`<a href="${p[5]}" target="_blank" rel="noopener">Live ↗</a>`:''}<a href="${p[4]}" target="_blank" rel="noopener">Code ↗</a></div></div></article>`).join('');
-$('#demo').innerHTML=demos.map(d=>`<article class="card proj w"><div class="panel"><div class="pipe">${d[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==d[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="cap">Interactive<div><a href="${d[3]}" target="_blank" rel="noopener">Open demo ↗</a></div></div></article>`).join('');
+$('#demo').innerHTML=demos.map(d=>`<article class="card proj"><div class="panel"><div class="pipe">${d[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==d[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="cap">Interactive<div><a href="${d[3]}" target="_blank" rel="noopener">Open demo ↗</a></div></div></article>`).join('');
 $('#notes').innerHTML=notes.map(n=>`<div class="card note"><div class="panel"><span class="hand">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p></div></div>`).join('');
 $('#skills').innerHTML=skills.map(s=>`<div class="card sk"><div class="panel"><h3>${s[0]}</h3><div class="keys">${s[1].map(k=>`<span>${k}</span>`).join('')}</div></div></div>`).join('');
 
