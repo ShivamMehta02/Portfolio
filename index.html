@@ -341,8 +341,8 @@ const jobs=[
   'Forecasting with ARIMA, Prophet, XGBoost and CatBoost, tuned with Optuna: MAPE improved 15%.']]
 ];
 const projects=[
- ['Brand Guardian AI','A video compliance auditor: LangGraph agents pull transcripts and OCR from Azure Video Indexer, retrieve rules from Azure AI Search, and GPT-4o writes a structured JSON report.',
-  ['Video','Indexer','RAG','LangGraph','JSON report'],['LangGraph','Azure OpenAI','Azure AI Search','FastAPI','LangSmith'],
+ ['Brand Guardian AI','Audits YouTube ads for FTC and platform rules. faster-whisper transcribes, Tesseract reads on-screen text, LangGraph pulls the matching rules from ChromaDB, and Llama 3 returns timestamped findings with the exact quote. Runs on Groq or self-hosted Ollama.',
+  ['YouTube','Whisper + OCR','ChromaDB','Llama 3','Findings'],['LangGraph','FastAPI','ChromaDB','Llama 3','React'],
   'https://github.com/ShivamMehta02/-Brand_Guardian-MLOps-GenAI-Multimodal','https://brand-guardian-ml-ops-gen-ai-multim.vercel.app',1],
  ['Smart Doc Q&A','Upload documents and ask questions. Ingestion runs in Celery workers so the API returns a job id at once; recursive chunking with overlap, then re-ranking for precision.',
   ['Upload','Celery','Chunk','FAISS','Re-rank','Answer'],['FastAPI','PostgreSQL','Celery','Redis','FAISS'],
@@ -359,6 +359,7 @@ const projects=[
 ];
 const demos=[
  ["Pipeline Studio","A working RAG pipeline in your browser: sparse BM25 + dense MiniLM embeddings in an HNSW index, RRF fusion, a cross-encoder or Cohere re-ranker, a grounding guard, and a built-in evaluation on a golden + synthetic question set.",["BM25 + HNSW","RRF","Re-rank","Guard","Eval"],"https://shivammehta02.github.io/pipeline-studio/"],
+ ["Brand Guardian","A sample ad audit you can click through: transcript, on-screen text and findings on one timeline, each finding with its timestamp, the quote that triggered it and the rule it breaks.",["Transcript","On-screen text","Findings","Rules"],"https://brand-guardian-ml-ops-gen-ai-multim.vercel.app"],
  ["RAG System Explorer","Pick any component of a RAG system to open its internal workflow, the problems it hits, the fixes, and its failure cases.",["Component","Workflow","Problems","Fixes"],"https://shivammehta.vercel.app/rag-explorer.html"]
 ];
 const notes=[
