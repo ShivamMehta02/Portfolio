@@ -244,6 +244,8 @@ svg .hw{font-family:Caveat,cursive;fill:var(--acc)}
 g.boat{animation:rise 5s ease-in-out infinite alternate}@keyframes rise{from{transform:translateY(10px) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
 .line{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 3s ease-out infinite alternate}@keyframes draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.line{stroke-dashoffset:0}.flag,.done{opacity:1}}
+.keys span img{width:18px;height:18px;flex:none}
+.keys span{display:inline-flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -444,7 +446,13 @@ $('#log').innerHTML=jobs.map(j=>`<div><span><b>${j[0]}</b> ${j[3]?'<span class="
 $('#grid').innerHTML=projects.map(p=>`<article class="card proj${p[6]?' w':''}"><div class="panel"><div class="pipe">${p[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==p[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${p[0]}</h3><p>${p[1]}</p><div class="stack">${p[3].map(s=>`<span>${s}</span>`).join('')}</div></div><div class="cap">${p[6]?'Featured':'Project'}${p[7]?`<span class="pill">${p[7]}</span>`:''}<div>${p[5]?`<a href="${p[5]}" target="_blank" rel="noopener">Live ↗</a>`:''}<a href="${p[4]}" target="_blank" rel="noopener">Code ↗</a></div></div></article>`).join('');
 $('#demo').innerHTML=demos.map(d=>`<article class="card proj"><div class="panel"><div class="pipe">${d[2].map((s,i)=>`<em>${i?'<i>→</i>':''}<span${i==d[2].length-1?' class="k"':''}>${s}</span></em>`).join('')}</div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="cap">Interactive<div><a href="${d[3]}" target="_blank" rel="noopener">Open demo ↗</a></div></div></article>`).join('');
 $('#notes').innerHTML=notes.map(n=>`<div class="card note"><div class="panel"><span class="hand">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p></div></div>`).join('');
-$('#skills').innerHTML=skills.map(s=>`<div class="card sk"><div class="panel"><h3>${s[0]}</h3><div class="keys">${s[1].map(k=>`<span>${k}</span>`).join('')}</div></div></div>`).join('');
+const ICON={'RAG':'spark','LangChain':'langchain','LangGraph':'langgraph','AI agents':'spark','GPT-4o':'spark','Azure OpenAI':'spark','Prompt engineering':'spark',
+ 'Qdrant (HNSW)':'qdrant','BM25':'search','Hybrid search · RRF':'search','Cohere Rerank':'search','Cross-encoders':'huggingface','FAISS':'meta','Azure AI Search':'search',
+ 'Python':'python','FastAPI':'fastapi','REST APIs':'plug','SQL':'postgresql','Redis':'redis','Celery':'celery',
+ 'MLflow':'mlflow','Docker':'docker','CI/CD':'githubactions','Apache Kafka':'apachekafka','GCP':'googlecloud','BigQuery':'googlebigquery','Drift detection':'chart',
+ 'Golden-dataset eval':'check','Synthetic eval data':'check','Hit@k · MRR · nDCG':'chart','LangSmith':'langchain','Playwright':'check','Selenium':'selenium','API testing':'postman','Benchmarking':'chart',
+ 'PyTorch':'pytorch','Scikit-learn':'scikitlearn','OpenCV':'opencv','XGBoost':'chart','Forecasting':'chart'};
+$('#skills').innerHTML=skills.map(s=>`<div class="card sk"><div class="panel"><h3>${s[0]}</h3><div class="keys">${s[1].map(k=>`<span>${ICON[k]?`<img src="/icons/${ICON[k]}.svg" alt="" width="18" height="18" loading="lazy">`:''}${k}</span>`).join('')}</div></div></div>`).join('');
 
 /* fake QR pattern (decorative) */
 let q='';for(let i=0;i<121;i++){const r=i/11|0,c=i%11,fin=(r<3&&c<3)||(r<3&&c>7)||(r>7&&c<3);q+=`<i class="${fin||((i*7+r*3)%5<2)?'':'o'}"></i>`}
